@@ -1,0 +1,247 @@
+[gd_scene load_steps=18 format=3 uid="uid://b0ycu3qxfxv0c"]
+
+[ext_resource type="Script" path="res://overhead_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://enemy_base.tscn" id="enemy"]
+[ext_resource type="Material" uid="uid://cqrrh322yrj3f" path="res://ground_material.tres" id="ground"]
+[ext_resource type="Script" path="res://small_island.gd" id="isle"]
+[ext_resource type="Script" path="res://lake.gd" id="lake"]
+[ext_resource type="Script" path="res://loading_screen.gd" id="loading"]
+[ext_resource type="Script" path="res://game_menu.gd" id="menu"]
+[ext_resource type="Script" path="res://ore_field.gd" id="ore"]
+[ext_resource type="Script" path="res://build_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://ground_scatter.gd" id="scatter"]
+[ext_resource type="Script" path="res://match_setup.gd" id="setup"]
+[ext_resource type="PackedScene" path="res://pangolin_truck.tscn" id="truck"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yo0oe"]
+size = Vector3(100, 120, 1000)
+
+[sub_resource type="BoxShape3D" id="floor_block"]
+size = Vector3(100, 120, 1000)
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.25, 0.43, 0.68, 1)
+sky_horizon_color = Color(0.72, 0.76, 0.78, 1)
+ground_bottom_color = Color(0.25, 0.22, 0.18, 1)
+ground_horizon_color = Color(0.72, 0.76, 0.78, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.72, 0.76, 0.78, 1)
+fog_density = 0.0012
+
+[node name="levl1" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 50.0
+far = 2500.0
+script = ExtResource("camera")
+target_path = NodePath("../PangolinTruck")
+
+[node name="floor" type="StaticBody3D" parent="."]
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, -0.731628)
+material_override = ExtResource("ground")
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 4.65764, 0.0618283, 105.507)
+material_override = ExtResource("ground")
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 210.977)
+material_override = ExtResource("ground")
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00164753, -0.953444, 0.301567, -0.999985, -1.64601e-05, -0.00551521, 0.0052634, -0.301571, -0.953429, 782.005, 0.0618283, 210.977)
+material_override = ExtResource("ground")
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 304.491)
+material_override = ExtResource("ground")
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 425.354)
+material_override = ExtResource("ground")
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, -0.731628)
+shape = SubResource("floor_block")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 105.507)
+shape = SubResource("floor_block")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 210.977)
+shape = SubResource("floor_block")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(-0.00164753, -0.953444, 0.301567, -0.999985, -1.64601e-05, -0.00551521, 0.0052634, -0.301571, -0.953429, 782.005, 0.0618283, 210.977)
+shape = SubResource("floor_block")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 304.491)
+shape = SubResource("floor_block")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 425.354)
+shape = SubResource("floor_block")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 100, 200)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.3
+shadow_enabled = true
+directional_shadow_max_distance = 130.0
+
+[node name="PangolinTruck" parent="." instance=ExtResource("truck")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50.5, 200)
+collision_layer = 2
+collision_mask = 7
+
+[node name="GroundScatter" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 200)
+script = ExtResource("scatter")
+ground_material = ExtResource("ground")
+
+[node name="BuildPanel" type="CanvasLayer" parent="."]
+script = ExtResource("panel")
+truck_path = NodePath("../PangolinTruck")
+scatter_path = NodePath("../GroundScatter")
+
+[node name="EnemyBase" parent="." instance=ExtResource("enemy")]
+transform = Transform3D(0.877583, 0, 0.479426, 0, 1, 0, -0.479426, 0, 0.877583, -30, 50, 145)
+scatter_path = NodePath("../GroundScatter")
+panel_path = NodePath("../BuildPanel")
+
+[node name="OreField1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 50, 186)
+script = ExtResource("ore")
+scatter_path = NodePath("../GroundScatter")
+
+[node name="OreField2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 50, 198)
+script = ExtResource("ore")
+scatter_path = NodePath("../GroundScatter")
+
+[node name="OreField3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 50, 150)
+script = ExtResource("ore")
+scatter_path = NodePath("../GroundScatter")
+
+[node name="Sea" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 50, 174)
+script = ExtResource("lake")
+sea_limit = 3.0371
+ground_material = ExtResource("ground")
+scatter_path = NodePath("../GroundScatter")
+
+[node name="Island1" type="Node3D" parent="Sea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.5129, 0, 41.6742)
+script = ExtResource("isle")
+radius = 21.0
+
+[node name="Island2" type="Node3D" parent="Sea"]
+transform = Transform3D(0.2675, 0, 0.96356, 0, 1, 0, -0.96356, 0, 0.2675, 36.931, 0, 106.896)
+script = ExtResource("isle")
+radius = 17.0
+has_ore = false
+
+[node name="Island3" type="Node3D" parent="Sea"]
+transform = Transform3D(-0.85689, 0, 0.5155, 0, 1, 0, -0.5155, 0, -0.85689, -31.2131, 0, 100.31)
+script = ExtResource("isle")
+radius = 23.0
+
+[node name="Island4" type="Node3D" parent="Sea"]
+transform = Transform3D(-0.72593, 0, -0.68777, 0, 1, 0, 0.68777, 0, -0.72593, -95.0835, 0, 31.4534)
+script = ExtResource("isle")
+radius = 18.0
+has_ore = false
+
+[node name="Island5" type="Node3D" parent="Sea"]
+transform = Transform3D(0.46852, 0, -0.88345, 0, 1, 0, 0.88345, 0, 0.46852, -102.31, 0, -33.7195)
+script = ExtResource("isle")
+radius = 21.0
+
+[node name="Island6" type="Node3D" parent="Sea"]
+transform = Transform3D(0.97659, 0, 0.21512, 0, 1, 0, -0.21512, 0, 0.97659, -31.7671, 0, -103.099)
+script = ExtResource("isle")
+radius = 16.0
+has_ore = false
+
+[node name="Island7" type="Node3D" parent="Sea"]
+transform = Transform3D(0.05396, 0, 0.99854, 0, 1, 0, -0.99854, 0, 0.05396, 33.3472, 0, -97.8029)
+script = ExtResource("isle")
+radius = 22.0
+
+[node name="Island8" type="Node3D" parent="Sea"]
+transform = Transform3D(-0.94772, 0, 0.3191, 0, 1, 0, -0.3191, 0, -0.94772, 97.7721, 0, -42.533)
+script = ExtResource("isle")
+radius = 19.0
+has_ore = false
+
+[node name="Island9" type="Node3D" parent="Sea"]
+transform = Transform3D(-0.56098, 0, -0.82783, 0, 1, 0, 0.82783, 0, -0.56098, 151.9, 0, 0)
+script = ExtResource("isle")
+radius = 22.0
+
+[node name="Island10" type="Node3D" parent="Sea"]
+transform = Transform3D(0.6476, 0, -0.76198, 0, 1, 0, 0.76198, 0, 0.6476, 0, 0, 161.7)
+script = ExtResource("isle")
+has_ore = false
+
+[node name="Island11" type="Node3D" parent="Sea"]
+transform = Transform3D(0.90745, 0, 0.42017, 0, 1, 0, -0.42017, 0, 0.90745, -107.41, 0, 114.339)
+script = ExtResource("isle")
+radius = 24.0
+
+[node name="Island12" type="Node3D" parent="Sea"]
+transform = Transform3D(-0.16211, 0, 0.98677, 0, 1, 0, -0.98677, 0, -0.16211, -107.41, 0, -114.339)
+script = ExtResource("isle")
+radius = 18.0
+has_ore = false
+
+[node name="Island13" type="Node3D" parent="Sea"]
+transform = Transform3D(-0.99418, 0, 0.10775, 0, 1, 0, -0.10775, 0, -0.99418, 107.41, 0, -114.339)
+script = ExtResource("isle")
+radius = 21.0
+
+[node name="GameMenu" type="CanvasLayer" parent="."]
+script = ExtResource("menu")
+scatter_path = NodePath("../GroundScatter")
+loading_path = NodePath("../LoadingScreen")
+panel_path = NodePath("../BuildPanel")
+
+[node name="LoadingScreen" type="CanvasLayer" parent="."]
+script = ExtResource("loading")
+scatter_path = NodePath("../GroundScatter")
+sea_path = NodePath("../Sea")
+
+[node name="MatchSetup" type="Node3D" parent="."]
+script = ExtResource("setup")
+first_base_path = NodePath("../EnemyBase")
+truck_path = NodePath("../PangolinTruck")
+sea_path = NodePath("../Sea")
+scatter_path = NodePath("../GroundScatter")
+panel_path = NodePath("../BuildPanel")
+far_ore_path = NodePath("../OreField3")

@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0ycu3qxfxv0c"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yo0oe"]
+size = Vector3(100, 120, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qiriv"]
+size = Vector3(10, 0.001, 551.495)
+
+[node name="levl1" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="floor" type="StaticBody3D" parent="."]
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, -0.731628)
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 4.65764, 0.0618283, 105.507)
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 210.977)
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00164753, -0.953444, 0.301567, -0.999985, -1.64601e-05, -0.00551521, 0.0052634, -0.301571, -0.953429, 782.005, 0.0618283, 210.977)
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 304.491)
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="floor"]
+transform = Transform3D(-0.00551523, 0.00298443, 0.99998, -0.999985, -1.64601e-05, -0.00551521, 0, -0.999996, 0.00298448, 0, 0.0618283, 425.354)
+mesh = SubResource("BoxMesh_yo0oe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 412.214, -29.1529, 152.621)
+shape = SubResource("BoxShape3D_qiriv")

@@ -1,0 +1,129 @@
+BLOOMTIDE - WORDS FOR THE STEAM PAGE
+A parent or other grown-up copies each part into the matching box on
+partner.steamgames.com.
+
+
+=====================================================================
+NAME
+=====================================================================
+Bloomtide
+
+
+=====================================================================
+SHORT DESCRIPTION  (Steam allows about 300 letters)
+=====================================================================
+Unfold your truck into a base, dig up ore, and build a blocky army of soldiers, tanks, boats and very good dogs. Battle up to six computer bases on an island, alone or with up to four friends on the same Wi-Fi. Then call down a rocket or a hail twister!
+
+
+=====================================================================
+ABOUT THIS GAME  (the [h2] and [list] bits are Steam's own codes: keep them)
+=====================================================================
+Your truck rolls onto a quiet island. Press one key and it unfolds into a factory. Now build a base before the enemy comes!
+
+Bloomtide is a blocky strategy game. Dig up ore to earn money, grow giant Sunblooms for power, train your squad, and knock out every enemy core to win.
+
+[h2]Build your base[/h2]
+[list]
+[*]Sunblooms make power, and refineries turn ore into money
+[*]Keep enemies out with walls, quick Thornguards and long-range Urchins
+[*]Train people and dogs at the Burrow Barracks
+[/list]
+
+[h2]Lead a blocky army[/h2]
+[list]
+[*]Sprouts shoot fast, Lobbers fire big blasts, and Menders heal their friends
+[*]Watch their ammo! Soldiers have to stop and load when they run out
+[*]Dogs race in and bite enemy soldiers
+[*]Drive Cobble tanks on land, and sail Minnow and Walrus boats at sea
+[/list]
+
+[h2]Pick a country[/h2]
+Choose from five countries. Each has its own flag, land and special power, such as cheaper boats, cheaper people or extra money to start. Russia can build up to three nuclear silos. Everyone else can build a Weather Station that calls down a hail twister.
+
+[h2]Play your way[/h2]
+[list]
+[*]Fight from one to six computer bases
+[*]Choose Peaceful, Easy, Normal or Hard
+[*]Team up with up to four friends on the same Wi-Fi
+[*]Switch on mods that add new countries, units and bot modes, or make your own
+[/list]
+
+
+=====================================================================
+BOXES TO FILL IN
+=====================================================================
+Genre:              Strategy
+Other genres:       Indie, Action
+Players:            Single-player, LAN Co-op (up to 5 players)
+                    Do NOT tick "Online Co-op". Friends have to be on the
+                    same Wi-Fi.
+Controllers:        Leave this off for now. Choose "Partial controller support"
+                    after trying it on a real Steam Deck or controller.
+Language:           English (menus and text; there is no talking)
+System:             Windows, 64-bit
+Tags to pick:       RTS, Base Building, Strategy, Real Time, Voxel,
+                    Colorful, Co-op, Singleplayer, Dog
+Release date:       Choose "Coming soon" until Steam has checked the game
+
+
+=====================================================================
+SYSTEM REQUIREMENTS
+=====================================================================
+The game has only been tried on one computer. Test it on a slower one before
+making the "Minimum" lower.
+
+Minimum (the computer it was tested on)
+  OS:          Windows 10, 64-bit
+  Processor:   AMD Ryzen 5 1400
+  Memory:      8 GB RAM
+  Graphics:    AMD Radeon RX 580, or another card with Vulkan
+  Storage:     200 MB
+
+
+=====================================================================
+QUESTIONS STEAM WILL ASK - ANSWER THESE TRUTHFULLY
+=====================================================================
+Violence:
+  Yes, cartoon violence. Blocky soldiers, dogs and tanks fight. They burst
+  into little cubes. There is no blood. There are nuclear rockets.
+
+Was AI used to make it?
+  Yes. Steam asks about this, and the answer is shown on the store page.
+  Words to use (check them first, and change anything that isn't right):
+
+  "Bloomtide was made with help from Claude, an AI assistant by Anthropic.
+  AI was used for program code, the blocky models, the music, the pictures and the words on
+  this page. Everything was made before release. The game does not use AI
+  while you play."
+
+
+=====================================================================
+PICTURES TO MAKE  (check the sizes on Steam, because they can change)
+=====================================================================
+At least 5 screenshots, 1920 x 1080. Good ones to take:
+  1. A big base with Sunblooms and walls
+  2. A squad of soldiers and dogs in a fight
+  3. Tanks attacking the enemy core
+  4. Boats shooting from the sea
+  5. The hail twister or the rocket landing
+  6. The menu with all the flags
+
+Cover pictures with the name Bloomtide on them (DONE: in "steam pictures"):
+  Header            920 x 430
+  Small             462 x 174
+  Main             1232 x 706
+  Tall              748 x 896
+  Library           600 x 900
+
+Trailer: a 30 to 60 second video. Start with the truck unfolding!
+
+
+=====================================================================
+BEFORE YOU PRESS PUBLISH
+=====================================================================
+[ ] Don't use the name "Red Alert" anywhere. It belongs to EA.
+[ ] Search Steam to check that no other game is called Bloomtide.
+[ ] Play full matches on Easy, Normal and Hard, and win one.
+[ ] Play with friends on different computers.
+[ ] Try it on a real Steam Deck.
+[ ] Upload the newest Bloomtide.exe.

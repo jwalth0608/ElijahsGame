@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bloomtide-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "D:/Godot/Games/Bloomtide for Chromebook/serve.js"
+      ],
+      "port": 8060
+    },
+    {
+      "name": "bloomtide-web-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/walde/AppData/Local/Temp/claude/s/539896113622/scratchpad/web2/serve.js"
+      ],
+      "port": 8061
+    }
+  ]
+}
