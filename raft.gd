@@ -18,6 +18,7 @@ func _init() -> void:
 	turn_speed = 0.7
 	body_size = Vector3(12.0, 1.4, 15.0)
 	room = 6
+	board_range = 17.0
 	cargo_z = -4.6
 
 

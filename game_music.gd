@@ -47,7 +47,7 @@ func change_song(by: int) -> void:
 func _start() -> void:
 	var path: String = SONGS[song]
 	if path == "":
-		path = RUSSIA if _country == "Russia" else OTHERS
+		path = RUSSIA if _country in ["Russia", "Soviet Union"] else OTHERS
 	stream = _load_track(path)
 	if stream:
 		play()

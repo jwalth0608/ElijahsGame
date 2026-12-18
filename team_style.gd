@@ -3,10 +3,12 @@ extends RefCounted
 ## Your country and color. Everything you own shares one paint material, so changing
 ## the color repaints all of it at once.
 
+const RealCountries := preload("res://real_countries.gd")
+
 ## To add a country: add a line here and a matching picture in flag_icon.gd.
-static var COUNTRIES := {
+static var COUNTRIES := RealCountries.add_countries({
 	"Marisol": {"perk": "Harbor people: boats cost 25% less", "main": Color("2c7fb8"), "second": Color("f4efe0"),
-			"cheaper": ["minnow", "walrus"], "price": 0.75, "bonus": 0},
+			"cheaper": ["minnow", "walrus", "ferry", "raft"], "price": 0.75, "bonus": 0},
 	"Brackenfell": {"perk": "Forest people: people cost 25% less", "main": Color("3f6b35"), "second": Color("f0c75e"),
 			"cheaper": ["sprout", "lobber", "mender", "dog"], "price": 0.75, "bonus": 0},
 	"Ironmoor": {"perk": "Hill smiths: vehicles cost 20% less", "main": Color("4b4f5c"), "second": Color("e8863a"),
@@ -15,20 +17,20 @@ static var COUNTRIES := {
 			"cheaper": [], "price": 1.0, "bonus": 800},
 	"Russia": {"perk": "Rocket builders: nuclear silos and an Iron Curtain", "main": Color("f4f4f4"), "second": Color("2456b8"),
 			"cheaper": [], "price": 1.0, "bonus": 0, "super": "silo"},
-}
+})
 static var COLORS := {
 	"Teal": Color("1f7a78"), "Blue": Color("2f6fd0"), "Red": Color("c93a3a"), "Orange": Color("e07b24"),
 	"Gold": Color("d9b02c"), "Green": Color("4a9c45"), "Pink": Color("dc6aa6"), "White": Color("dfe3e6"),
 }
 
 ## What the ground looks like: dark soil, light soil, dark grass, light grass, grass tips.
-static var LANDS := {
+static var LANDS := RealCountries.add_lands({
 	"Marisol": [Color(0.45, 0.36, 0.22), Color(0.80, 0.70, 0.48), Color(0.30, 0.34, 0.14), Color(0.58, 0.58, 0.28), Color(0.62, 0.62, 0.30)],
 	"Brackenfell": [Color(0.20, 0.145, 0.10), Color(0.47, 0.375, 0.27), Color(0.13, 0.19, 0.075), Color(0.36, 0.41, 0.18), Color(0.45, 0.50, 0.22)],
 	"Ironmoor": [Color(0.15, 0.15, 0.17), Color(0.38, 0.37, 0.38), Color(0.17, 0.20, 0.14), Color(0.33, 0.36, 0.25), Color(0.40, 0.42, 0.30)],
 	"Solvane": [Color(0.36, 0.20, 0.10), Color(0.66, 0.42, 0.22), Color(0.42, 0.31, 0.10), Color(0.76, 0.60, 0.22), Color(0.85, 0.70, 0.30)],
 	"Russia": [Color(0.42, 0.45, 0.50), Color(0.72, 0.76, 0.82), Color(0.76, 0.80, 0.86), Color(0.93, 0.95, 0.98), Color(0.86, 0.90, 0.93)],
-}
+})
 
 static var country := "Marisol"
 static var color := "Teal"

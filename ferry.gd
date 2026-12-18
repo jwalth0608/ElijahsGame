@@ -14,6 +14,7 @@ const ISLAND_SIZE := 15.0 ## How big the islands it raises are.
 const ISLAND_COST := 1500
 
 var cargo: Array = []
+var board_range := BOARD_RANGE ## The raft stays further out, so it reaches further.
 var room := ROOM ## The raft has a different amount.
 var cargo_z := 0.0 ## Where on the deck the riders stand.
 var _waiting: Array = []
@@ -108,7 +109,7 @@ func _physics_process(delta: float) -> void:
 			_waiting.erase(node)
 			continue
 		var gap := Vector2(node.global_position.x - global_position.x, node.global_position.z - global_position.z).length()
-		if gap < BOARD_RANGE + (4.0 if node is Truck else 0.0):
+		if gap < board_range + (4.0 if node is Truck else 0.0):
 			_take(node)
 		elif _call_again <= 0.0 and "driving" in node and not node.driving and not node is Commander:
 			node.drive_to(global_position)
@@ -127,7 +128,7 @@ func _go_to_nearest_waiting() -> void:
 	for node in _waiting:
 		if is_instance_valid(node) and (nearest == null or node.global_position.distance_to(global_position) < nearest.global_position.distance_to(global_position)):
 			nearest = node
-	if nearest and nearest.global_position.distance_to(global_position) > BOARD_RANGE - 2.0:
+	if nearest and nearest.global_position.distance_to(global_position) > board_range - 2.0:
 		drive_to(nearest.global_position)
 
 

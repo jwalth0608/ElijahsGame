@@ -514,7 +514,7 @@ func _make_side() -> Control:
 		flag.position = Vector2(23, 9)
 		flag.size = Vector2(84, 52)
 		button.add_child(flag)
-		var name_label := _label(button, country, 16, Color.WHITE)
+		var name_label := _label(button, country, 16 if country.length() < 14 else 13, Color.WHITE)
 		name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		name_label.position = Vector2(0, 66)
 		name_label.size = Vector2(130, 24)

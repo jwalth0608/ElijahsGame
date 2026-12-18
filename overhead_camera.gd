@@ -26,7 +26,7 @@ func _ready() -> void:
 	_focus = _target.global_position
 	_zoom = distance
 	near = 0.5 # keeps the sea floor from flickering through the water far away
-	get_viewport().msaa_3d = Viewport.MSAA_4X
+	get_viewport().msaa_3d = Viewport.MSAA_2X
 	_update()
 
 

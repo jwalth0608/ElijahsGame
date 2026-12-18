@@ -112,6 +112,7 @@ transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.
 light_color = Color(1, 0.94, 0.84, 1)
 light_energy = 1.3
 shadow_enabled = true
+directional_shadow_mode = 1
 directional_shadow_max_distance = 130.0
 
 [node name="PangolinTruck" parent="." instance=ExtResource("truck")]

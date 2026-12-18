@@ -9,7 +9,33 @@ var country := "Marisol":
 		queue_redraw()
 
 
+static var _pictures := {}
+
+
+## A real flag from flags/, read straight from the file so it needs no importing.
+static func picture(code: String) -> Texture2D:
+	if not _pictures.has(code):
+		var image := Image.new()
+		var bytes := FileAccess.get_file_as_bytes("res://flags/%s.png" % code)
+		if bytes.is_empty() or image.load_png_from_buffer(bytes) != OK:
+			_pictures[code] = null
+		else:
+			image.generate_mipmaps()
+			_pictures[code] = ImageTexture.create_from_image(image)
+	return _pictures[code]
+
+
 func _draw() -> void:
+	var real: Texture2D = picture(Team.COUNTRIES[country].flag) if Team.COUNTRIES[country].has("flag") else null
+	if real:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		# As big as fits, without stretching it.
+		var fit := real.get_size() * minf(size.x / real.get_width(), size.y / real.get_height())
+		var box := Rect2((size - fit) / 2.0, fit)
+		draw_texture_rect(real, box, false)
+		if Team.COUNTRIES[country].flag != "np": # Nepal's is not a rectangle
+			draw_rect(box, Color("12181d"), false, 1.0)
+		return
 	var main: Color = Team.COUNTRIES[country].main
 	var second: Color = Team.COUNTRIES[country].second
 	var w := size.x
